@@ -1,12 +1,10 @@
 import express from "express";
+import { productRoutes } from "./modules/product/product.routes";
 
 const app = express();
 
 app.use(express.json());
-
-app.get("/", (_req, res) => {
-  res.json({ message: "API de e-commerce funcionando" });
-});
+app.use(productRoutes);
 
 const PORT = 3000;
 
