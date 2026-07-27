@@ -1,7 +1,17 @@
 import { Request, Response } from "express";
 import { createProduct, listProducts } from "./product.service";
+import { createProductSchema } from "./product.schema";
 
 export function createProductController(req: Request, res: Response) {
+  const parsedData = createProductSchema.safeParse(req.body);
+
+  if (!parsedData.success) {
+    return res.status(400).json({
+      message: "Dados inválidos",
+      errors: parsedData.error.flatten().fieldErrors,
+    });
+  }
+
   const { name, price, stock } = req.body;
 
   const product = createProduct(name, price, stock);
